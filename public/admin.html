@@ -23,7 +23,14 @@
 <label>Categoría<input name="categoria" required list="cats"></label><datalist id="cats"></datalist>
 <label>Precio en pesos (opcional)<input name="precio" type="number" min="0"></label>
 <label class="todo">Descripción<textarea name="descripcion" rows="3"></textarea></label>
-<label class="todo">Foto<input name="foto" type="file" accept="image/*"></label>
+<label class="todo">Foto<label class="file-drop">
+    <div class="file-drop-icon">📷</div>
+    <div class="file-drop-text">
+      <span class="file-drop-title" id="fileLabelText">Seleccionar foto del producto</span>
+      <span class="file-drop-sub">JPG, PNG o WEBP · Haz clic o arrastra aquí</span>
+    </div>
+    <input name="foto" type="file" accept="image/*" onchange="const f=this.files&&this.files[0];document.getElementById('fileLabelText').textContent=f?f.name:'Seleccionar foto del producto'">
+  </label></label>
 <label>Orden<input name="orden" type="number" required></label>
 <label class="check"><input name="disponible" type="checkbox">Disponible</label>
 <p class="todo" id="error" style="color:#a11616" role="alert"></p>
