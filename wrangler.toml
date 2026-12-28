@@ -9,7 +9,7 @@ binding = "ASSETS"
 
 [[hyperdrive]]
 binding = "HYPERDRIVE"
-id = "TU_HYPERDRIVE_ID"
+id = "95fb4729659f47548d7b9d7603a722c0"
 
 [[r2_buckets]]
 binding = "FOTOS_R2"
