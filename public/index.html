@@ -1,0 +1,222 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electro Outlet Cali | Electrodomésticos</title>
+<meta name="description" content="Televisores, neveras, nevecones, congeladores y lavadoras en Cristóbal Colón, Cali.">
+<link rel="icon" href="img/logo.png"><link rel="stylesheet" href="estilos.css"></head><body>
+<header><div class="w">
+  <img src="img/logo.png" alt="Electro Outlet Cali"><b>ELECTRO OUTLET</b>
+  <button class="btn lin sm" id="btnCarrito" type="button" style="color:#fff;border-color:#444">Cotización (<span id="cntCarrito">0</span>)</button>
+  <a class="btn sm" data-wa target="_blank" rel="noopener">WhatsApp</a>
+</div></header>
+
+<section class="hero"><div class="w">
+  <h1>Electrodomésticos para tu casa y tu negocio en Cali</h1>
+  <p>Televisores, sonido, neveras, congeladores y lavadoras. Arma tu cotización o consulta disponibilidad directa.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a class="btn osc" href="#catalogo">Ver catálogo</a>
+    <a class="btn lin" href="#ubicacion">Cómo llegar</a>
+  </div>
+  <div class="hero-meta">
+    <span>★ 4.5 en Google</span>
+    <span>·</span>
+    <span>Cristóbal Colón, Cali</span>
+    <span>·</span>
+    <a data-ig target="_blank" rel="noopener" style="color:inherit">@electrooutletcali</a>
+  </div>
+</div></section>
+
+<main class="w" id="catalogo">
+  <div class="barra-cat"><div class="filtros" id="filtros"></div></div>
+  <div class="controles">
+    <input id="buscar" type="search" placeholder="Buscar producto, marca o categoría…" aria-label="Buscar">
+    <select id="orden" aria-label="Ordenar">
+      <option value="orden">Orden de tienda</option>
+      <option value="precio-asc">Menor precio</option>
+      <option value="precio-desc">Mayor precio</option>
+    </select>
+    <label class="check" style="background:#fff;padding:0 12px;border:1px solid var(--borde);border-radius:10px">
+      <input id="soloDisp" type="checkbox">Solo disponibles
+    </label>
+  </div>
+  <p id="estado" style="margin:14px 0">Cargando…</p>
+  <div class="rejilla" id="rejilla"></div>
+
+  <section class="ubicacion" id="ubicacion">
+    <div>
+      <small style="text-transform:uppercase;letter-spacing:1px;color:var(--txt);font-weight:700">Punto físico en Cali</small>
+      <h2 style="font-size:28px;margin-top:4px">Visítanos en Cristóbal Colón</h2>
+      <ul>
+        <li><b>Dirección:</b> <span id="lblDir">Cl. 23 #35-86, Cristóbal Colón, Cali</span></li>
+        <li><b>Horario:</b> <span id="lblHor">Lun–Sáb · Cierra a las 6:00 p.m.</span></li>
+        <li><b>Teléfono / WhatsApp:</b> <span id="lblTel">310 544 5419</span></li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn osc" data-maps target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="btn lin" data-ig target="_blank" rel="noopener">Instagram</a>
+        <a class="btn" data-wa target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+    </div>
+    <iframe title="Mapa Electro Outlet Cali" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=Cl.+23+%2335-86,+Cristobal+Colon,+Cali&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
+  </section>
+</main>
+
+<footer><div class="w pie">
+  <div><b>Electro Outlet Cali</b><p id="info"></p></div>
+  <div style="display:flex;gap:14px;flex-wrap:wrap">
+    <a data-ig target="_blank" rel="noopener" style="color:inherit">Instagram</a>
+    <a data-maps target="_blank" rel="noopener" style="color:inherit">Google Maps</a>
+    <a href="admin.html" style="color:inherit">Administrar</a>
+  </div>
+</div></footer>
+
+<a class="btn wa-flotante" data-wa target="_blank" rel="noopener">WhatsApp</a>
+
+<dialog id="dlgDetalle">
+  <img class="detalle-img" id="detImg" alt="">
+  <small id="detCat" style="text-transform:uppercase;letter-spacing:1px;color:var(--txt)"></small>
+  <h2 id="detNombre" style="margin:4px 0 8px"></h2>
+  <p id="detDesc" style="color:var(--txt);margin-bottom:12px"></p>
+  <p id="detPrecio" style="font-size:20px;font-weight:700;margin-bottom:16px"></p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end">
+    <button class="btn lin" id="detCerrar" type="button">Cerrar</button>
+    <button class="btn osc" id="detAgregar" type="button">Agregar a cotización</button>
+    <a class="btn" id="detWa" target="_blank" rel="noopener">Consultar ya</a>
+  </div>
+</dialog>
+
+<dialog id="dlgCarrito">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <h2>Tu cotización</h2>
+    <button class="btn lin sm" id="carVaciar" type="button">Vaciar</button>
+  </div>
+  <div id="carLista"></div>
+  <p id="carTotal" style="font-weight:700;font-size:17px;margin:14px 0"></p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end">
+    <button class="btn lin" id="carCerrar" type="button">Seguir viendo</button>
+    <a class="btn" id="carEnviar" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+  </div>
+</dialog>
+
+<script src="datos.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+let lista = [], cat = "Todos", wa = "573105445419", prodActual = null;
+let carrito = JSON.parse(localStorage.getItem("eo_carrito") || "[]");
+const linkWa = t => `https://wa.me/${wa}?text=${encodeURIComponent(t)}`;
+const guardarCar = () => { localStorage.setItem("eo_carrito", JSON.stringify(carrito)); actCarritoUI(); };
+
+function actCarritoUI() {
+  const totalUnidades = carrito.reduce((a,x) => a + x.qty, 0);
+  $("#cntCarrito").textContent = totalUnidades;
+  if (!carrito.length) {
+    $("#carLista").innerHTML = "<p style='color:var(--txt)'>Aún no agregaste productos.</p>";
+    $("#carTotal").textContent = "";
+    $("#carEnviar").href = linkWa("Hola Electro Outlet Cali, quiero cotizar electrodomésticos.");
+    return;
+  }
+  $("#carLista").innerHTML = carrito.map(x => `<div class="fila">
+    <img src="${esc(x.imagen_url || "img/logo.png")}" alt="">
+    <span><b>${esc(x.nombre)}</b><small>${pesos(x.precio)}</small></span>
+    <div class="qty">
+      <button type="button" data-menos="${x.id}">-</button>
+      <span>${x.qty}</span>
+      <button type="button" data-mas="${x.id}">+</button>
+    </div>
+    <button class="btn rojo sm" type="button" data-del="${x.id}">✕</button>
+  </div>`).join("");
+  const suma = carrito.reduce((a,x) => a + (Number(x.precio) || 0) * x.qty, 0);
+  $("#carTotal").textContent = suma ? `Subtotal estimado: ${pesos(suma)} (sujeto a confirmación)` : "Precios por confirmar en asesoría";
+  const lineas = carrito.map(x => `• ${x.qty}x ${x.nombre} (${pesos(x.precio)})`).join("\n");
+  $("#carEnviar").href = linkWa(`Hola Electro Outlet Cali, quiero cotizar:\n${lineas}`);
+}
+
+function agregarCar(p) {
+  if (!p || !p.disponible) return;
+  const i = carrito.findIndex(x => x.id === p.id);
+  if (i >= 0) carrito[i].qty += 1;
+  else carrito.push({id:p.id, nombre:p.nombre, precio:p.precio, imagen_url:p.imagen_url, qty:1});
+  guardarCar();
+}
+
+function pintar() {
+  const q = $("#buscar").value.trim().toLowerCase();
+  const soloDisp = $("#soloDisp").checked;
+  const ord = $("#orden").value;
+  let v = lista.filter(p =>
+    (cat === "Todos" || p.categoria === cat) &&
+    (!soloDisp || p.disponible) &&
+    `${p.nombre} ${p.categoria} ${p.descripcion}`.toLowerCase().includes(q)
+  );
+  if (ord === "precio-asc") v.sort((a,b) => (a.precio ?? Infinity) - (b.precio ?? Infinity));
+  if (ord === "precio-desc") v.sort((a,b) => (b.precio ?? -1) - (a.precio ?? -1));
+
+  $("#filtros").innerHTML = ["Todos", ...new Set(lista.map(p => p.categoria))].map(c =>
+    `<button class="btn lin sm" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`
+  ).join("");
+  $("#estado").textContent = v.length ? `${v.length} referencia(s)` : "No encontramos productos con ese filtro.";
+  $("#rejilla").innerHTML = v.map(p => `<article class="card ${p.disponible ? "" : "agotado"}">
+    <img src="${esc(p.imagen_url || "img/logo.png")}" alt="${esc(p.nombre)}" loading="lazy" data-ver="${p.id}">
+    <div>
+      <small>${esc(p.categoria)}${p.disponible ? "" : " · Agotado"}</small>
+      <h3 data-ver="${p.id}">${esc(p.nombre)}</h3>
+      <p>${esc(p.descripcion)}</p>
+      <b>${pesos(p.precio)}</b>
+      <div class="card-acciones">
+        <button class="btn lin sm" type="button" data-ver="${p.id}">Ver detalle</button>
+        ${p.disponible ? `<button class="btn sm" type="button" data-add="${p.id}">+ Cotizar</button>` : ""}
+      </div>
+    </div>
+  </article>`).join("");
+}
+
+function abrirDetalle(id) {
+  const p = lista.find(x => x.id == id); if (!p) return;
+  prodActual = p;
+  $("#detImg").src = p.imagen_url || "img/logo.png";
+  $("#detCat").textContent = p.categoria + (p.disponible ? " · Disponible" : " · Agotado");
+  $("#detNombre").textContent = p.nombre;
+  $("#detDesc").textContent = p.descripcion || "Consulta disponibilidad, medidas y garantía por WhatsApp.";
+  $("#detPrecio").textContent = pesos(p.precio);
+  $("#detAgregar").disabled = !p.disponible;
+  $("#detWa").href = linkWa(`Hola Electro Outlet Cali, me interesa: ${p.nombre}`);
+  $("#dlgDetalle").showModal();
+}
+
+$("#filtros").onclick = e => { if (e.target.dataset.c) { cat = e.target.dataset.c; pintar(); } };
+$("#buscar").oninput = pintar;
+$("#orden").onchange = pintar;
+$("#soloDisp").onchange = pintar;
+$("#rejilla").onclick = e => {
+  const {ver, add} = e.target.dataset;
+  if (ver) abrirDetalle(ver);
+  if (add) agregarCar(lista.find(x => x.id == add));
+};
+$("#detCerrar").onclick = () => $("#dlgDetalle").close();
+$("#detAgregar").onclick = () => { agregarCar(prodActual); $("#dlgDetalle").close(); $("#dlgCarrito").showModal(); };
+$("#btnCarrito").onclick = () => { actCarritoUI(); $("#dlgCarrito").showModal(); };
+$("#carCerrar").onclick = () => $("#dlgCarrito").close();
+$("#carVaciar").onclick = () => { carrito = []; guardarCar(); };
+$("#carLista").onclick = e => {
+  const {mas, menos, del} = e.target.dataset;
+  if (mas) { const x = carrito.find(i => i.id == mas); if (x) x.qty += 1; }
+  if (menos) { const x = carrito.find(i => i.id == menos); if (x) x.qty -= 1; carrito = carrito.filter(i => i.qty > 0); }
+  if (del) carrito = carrito.filter(i => i.id != del);
+  guardarCar();
+};
+
+(async () => {
+  actCarritoUI();
+  try {
+    const a = await DB.ajustes(); lista = await DB.productos();
+    wa = (a.whatsapp || "573105445419").replace(/\D/g, "");
+    $$("[data-wa]").forEach(b => b.href = linkWa("Hola Electro Outlet Cali, quiero información"));
+    if (a.instagram) $$("[data-ig]").forEach(x => x.href = a.instagram);
+    if (a.maps_url) $$("[data-maps]").forEach(x => x.href = a.maps_url);
+    $("#lblDir").textContent = a.direccion || "";
+    $("#lblHor").textContent = a.horario || "";
+    $("#lblTel").textContent = wa.replace(/^57(\d{3})(\d{3})(\d{4})$/, "$1 $2 $3");
+    $("#info").textContent = [a.direccion, a.horario].filter(Boolean).join(" · ");
+    pintar();
+  } catch (e) { console.error(e); $("#estado").textContent = "No pudimos cargar el catálogo. Intenta de nuevo."; }
+})();
+</script></body></html>

@@ -1,0 +1,18 @@
+name = "electro-outlet-cali"
+main = "src/worker.js"
+compatibility_date = "2026-04-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[hyperdrive]]
+binding = "HYPERDRIVE"
+id = "TU_HYPERDRIVE_ID"
+
+[[r2_buckets]]
+binding = "FOTOS_R2"
+bucket_name = "electro-outlet-img"
+
+[vars]
+R2_PUBLIC_URL = "https://TU_BUCKET_PUBLICO.r2.dev"

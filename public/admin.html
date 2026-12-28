@@ -1,0 +1,101 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Administrador | Electro Outlet</title>
+<link rel="icon" href="img/logo.png"><link rel="stylesheet" href="estilos.css"></head><body>
+<header><div class="w"><img src="img/logo.png" alt=""><b>Administrador</b><a class="btn lin" href="index.html">Ver tienda</a><button class="btn" id="salir" hidden>Salir</button></div></header>
+<main class="w">
+<section class="caja login" id="login" hidden><h2>Ingresar</h2><form class="form" id="fLogin">
+<label>Correo<input name="email" type="email" required autocomplete="username"></label>
+<label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label>
+<button class="btn osc">Entrar</button></form></section>
+<p class="aviso" id="msg" role="status" hidden></p>
+<div id="panel" hidden>
+<section class="caja"><div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap"><h2 style="margin-right:auto">Productos</h2><button class="btn" id="nuevo">+ Agregar</button></div><div id="lista"></div></section>
+<section class="caja"><h2>Datos de la tienda</h2><form class="form" id="fAjustes">
+<label>WhatsApp (con 57, solo números)<input name="whatsapp" inputmode="numeric" placeholder="573105445419"></label>
+<label>Horario<input name="horario"></label>
+<label class="todo">Dirección<input name="direccion"></label>
+<label>Instagram URL<input name="instagram" type="url"></label>
+<label>Google Maps URL<input name="maps_url" type="url"></label>
+<button class="btn osc todo">Guardar datos</button></form></section></div>
+</main>
+<dialog id="dlg"><h2 style="margin-bottom:14px">Producto</h2><form class="form" id="fProd">
+<label class="todo">Nombre<input name="nombre" required></label>
+<label>Categoría<input name="categoria" required list="cats"></label><datalist id="cats"></datalist>
+<label>Precio en pesos (opcional)<input name="precio" type="number" min="0"></label>
+<label class="todo">Descripción<textarea name="descripcion" rows="3"></textarea></label>
+<label class="todo">Foto<input name="foto" type="file" accept="image/*"></label>
+<label>Orden<input name="orden" type="number" required></label>
+<label class="check"><input name="disponible" type="checkbox">Disponible</label>
+<p class="todo" id="error" style="color:#a11616" role="alert"></p>
+<button type="button" class="btn lin" id="cancelar">Cancelar</button><button class="btn" id="guardar">Guardar</button></form></dialog>
+<script src="datos.js"></script>
+<script>
+const $ = s => document.querySelector(s), f = $("#fProd").elements;
+let lista = [], actual = null;
+const aviso = t => { $("#msg").textContent = t; $("#msg").hidden = !t; };
+const fallo = e => { console.error(e); aviso("Error: " + e.message); };
+async function cargar() {
+  lista = await DB.productos();
+  $("#lista").innerHTML = lista.map(p => `<div class="fila"><img src="${esc(p.imagen_url || "img/logo.png")}" alt="">
+    <span><b>${esc(p.nombre)}</b><small>${esc(p.categoria)} · ${pesos(p.precio)} · ${p.disponible ? "Disponible" : "Agotado"}</small></span>
+    <button class="btn lin sm" data-estado="${p.id}">${p.disponible ? "Marcar agotado" : "Marcar disponible"}</button>
+    <button class="btn lin sm" data-duplicar="${p.id}">Duplicar</button>
+    <button class="btn lin sm" data-editar="${p.id}">Editar</button>
+    <button class="btn rojo sm" data-borrar="${p.id}">Borrar</button></div>`).join("");
+  $("#cats").innerHTML = [...new Set(lista.map(p => p.categoria))].map(c => `<option value="${esc(c)}">`).join("");
+}
+function abrir(p) {
+  actual = p; $("#fProd").reset(); $("#error").textContent = "";
+  for (const k of ["nombre","categoria","precio","descripcion","orden"]) f[k].value = p[k] ?? "";
+  f.disponible.checked = p.disponible; $("#dlg").showModal();
+}
+async function iniciar() {
+  const dentro = await DB.sesion();
+  $("#login").hidden = dentro; $("#panel").hidden = !dentro; $("#salir").hidden = !dentro || DB.demo;
+  if (!dentro) return;
+  if (DB.demo) aviso("MODO DEMO: sin base de datos conectada. Los cambios solo se ven en este navegador.");
+  const a = await DB.ajustes();
+  for (const k in a) if ($("#fAjustes").elements[k]) $("#fAjustes").elements[k].value = a[k] ?? "";
+  await cargar();
+}
+$("#fLogin").onsubmit = async e => {
+  e.preventDefault(); aviso("");
+  try {
+    await DB.entrar(e.target.email.value, e.target.password.value);
+    await iniciar();
+    if ($("#panel").hidden) { await DB.salir(); aviso("Este usuario no es administrador."); }
+  } catch (x) { fallo(x); }
+};
+$("#salir").onclick = async () => { await DB.salir(); location.reload(); };
+$("#nuevo").onclick = () => abrir({disponible: true, orden: Math.max(0, ...lista.map(p => p.orden)) + 1});
+$("#cancelar").onclick = () => $("#dlg").close();
+$("#lista").onclick = async e => {
+  const {editar, borrar, duplicar, estado} = e.target.dataset;
+  if (editar) abrir(lista.find(p => p.id == editar));
+  if (duplicar) {
+    const base = lista.find(p => p.id == duplicar);
+    if (base) abrir({...base, id: undefined, nombre: `${base.nombre} (copia)`, orden: Math.max(0, ...lista.map(p => p.orden)) + 1});
+  }
+  if (estado) {
+    const p = lista.find(x => x.id == estado);
+    if (p) try { await DB.guardar({...p, disponible: !p.disponible}); await cargar(); } catch (x) { fallo(x); }
+  }
+  if (borrar && confirm("¿Borrar este producto?")) try { await DB.borrar(+borrar); await cargar(); } catch (x) { fallo(x); }
+};
+$("#fProd").onsubmit = async e => {
+  e.preventDefault(); $("#guardar").disabled = true;
+  try {
+    const p = {...(actual.id && {id: actual.id}), nombre: f.nombre.value.trim(), categoria: f.categoria.value.trim(),
+      descripcion: f.descripcion.value.trim(), precio: f.precio.value === "" ? null : +f.precio.value,
+      orden: +f.orden.value, disponible: f.disponible.checked, imagen_url: actual.imagen_url || ""};
+    if (f.foto.files[0]) p.imagen_url = await DB.subirImagen(f.foto.files[0]);
+    await DB.guardar(p); $("#dlg").close(); await cargar();
+  } catch (x) { console.error(x); $("#error").textContent = "No se pudo guardar: " + x.message; }
+  $("#guardar").disabled = false;
+};
+$("#fAjustes").onsubmit = async e => {
+  e.preventDefault();
+  try { await DB.guardarAjustes(Object.fromEntries(new FormData(e.target))); aviso("Datos guardados."); } catch (x) { fallo(x); }
+};
+iniciar().catch(fallo);
+</script></body></html>
