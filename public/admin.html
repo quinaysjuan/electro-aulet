@@ -20,7 +20,32 @@
 </main>
 <dialog id="dlg"><h2 style="margin-bottom:14px">Producto</h2><form class="form" id="fProd">
 <label class="todo">Nombre<input name="nombre" required></label>
-<label>Categoría<input name="categoria" required list="cats"></label><datalist id="cats"></datalist>
+<label>Categoría<select id="categoria" name="categoria" required style="width:100%;height:46px;padding:0 14px;border:1.5px solid #cbd5e1;border-radius:12px;background:#fff;font-size:14px;color:#0f172a;">
+      <option value="">Selecciona categoría y subcategoría...</option>
+      <optgroup label="TV, Audio y Video">
+        <option value="TV, Audio y Video - Televisores">TV, Audio y Video → Televisores</option>
+        <option value="TV, Audio y Video - Audio">TV, Audio y Video → Audio</option>
+      </optgroup>
+      <optgroup label="Lavado y Secado">
+        <option value="Lavado y Secado - Lavadoras">Lavado y Secado → Lavadoras</option>
+        <option value="Lavado y Secado - Secadoras">Lavado y Secado → Secadoras</option>
+        <option value="Lavado y Secado - Lav-Sec.">Lavado y Secado → Lav-Sec.</option>
+      </optgroup>
+      <optgroup label="Refrigeración">
+        <option value="Refrigeración - Neveras">Refrigeración → Neveras</option>
+        <option value="Refrigeración - Nevecones">Refrigeración → Nevecones</option>
+        <option value="Refrigeración - Minibar">Refrigeración → Minibar</option>
+      </optgroup>
+      <optgroup label="Hogar">
+        <option value="Hogar - Colchones">Hogar → Colchones</option>
+        <option value="Hogar - Bases y Camas">Hogar → Bases y Camas</option>
+        <option value="Hogar - Muebles">Hogar → Muebles</option>
+      </optgroup>
+      <optgroup label="Comercial">
+        <option value="Comercial - Congeladores">Comercial → Congeladores</option>
+        <option value="Comercial - Refrigeradores">Comercial → Refrigeradores</option>
+      </optgroup>
+    </select></label><datalist id="cats"></datalist>
 <label>Precio en pesos (opcional)<input name="precio" type="number" min="0"></label>
 <label class="todo">Descripción<textarea name="descripcion" rows="3"></textarea></label>
 <label class="todo">Foto<input name="foto" type="file" accept="image/*" onchange="const f=this.files&&this.files[0];document.getElementById('fileLabelText').textContent=f?f.name:'Seleccionar foto del producto'"></label>
