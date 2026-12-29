@@ -4,6 +4,17 @@ import { onRequestPost as postAuth } from "../functions/api/auth.js";
 import { onRequestPost as postUpload } from "../functions/api/upload.js";
 import { onRequestGet as getFoto } from "../functions/api/fotos.js";
 
+// WhatsApp y las redes exigen direcciones completas en estas etiquetas.
+function completarEnlaces(respuesta, origen) {
+  return new HTMLRewriter()
+    .on('meta[property="og:url"], meta[property="og:image"]', {
+      element(el) {
+        el.setAttribute("content", new URL(el.getAttribute("content"), origen).href);
+      }
+    })
+    .transform(respuesta);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -35,7 +46,8 @@ export default {
     }
 
     if (env.ASSETS) {
-      return env.ASSETS.fetch(request);
+      const respuesta = await env.ASSETS.fetch(request);
+      return path === "/" ? completarEnlaces(respuesta, url.origin) : respuesta;
     }
 
     return new Response("Not found", { status: 404 });

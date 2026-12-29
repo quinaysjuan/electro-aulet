@@ -16,6 +16,8 @@ header b{font-size:18px;letter-spacing:.5px;margin-right:auto}
 .hero{background:var(--am);padding:64px 0}
 .hero h1{font-size:clamp(32px,6vw,58px);line-height:1.05;max-width:15ch;letter-spacing:-1px}
 .hero p{margin:16px 0 26px;max-width:52ch;font-size:18px}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.hero-img{width:100%;height:auto;display:block}
 .hero-meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px;font-size:14px;font-weight:600}
 .barra-cat{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:28px 0 18px}
 .filtros{display:flex;gap:8px;flex-wrap:wrap;flex:1}
@@ -51,5 +53,9 @@ dialog{border:0;border-radius:16px;padding:24px;width:min(620px,94vw);margin:aut
 .qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--borde);background:#fff;cursor:pointer;font-weight:700}
 .wa-flotante{position:fixed;right:18px;bottom:18px;z-index:25;box-shadow:0 10px 24px #0003}
 .login{max-width:380px;margin:60px auto}.login .form{grid-template-columns:1fr}
-@media(max-width:780px){.ubicacion{grid-template-columns:1fr}.controles{grid-template-columns:1fr}}
+@media(max-width:780px){.hero-grid{grid-template-columns:1fr}.hero-img,.wa-flotante{display:none}
+.tienda .w{flex-wrap:nowrap;gap:8px}.tienda img{width:40px;height:40px}.tienda b{font-size:15px;line-height:1.1}.tienda .btn{white-space:nowrap;padding:12px 10px}
+.ubicacion{grid-template-columns:1fr}.controles{grid-template-columns:1fr}}
 @media(max-width:600px){.form{grid-template-columns:1fr}.fila{flex-wrap:wrap}#lista .fila span{flex-basis:calc(100% - 76px)}.hero{padding:44px 0}}
+
+@media(max-width:360px){.tienda b{display:none}.tienda img{margin-right:auto}}
