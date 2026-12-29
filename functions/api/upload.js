@@ -12,6 +12,5 @@ export async function onRequestPost({ request, env }) {
   await env.FOTOS_R2.put(key, await file.arrayBuffer(), {
     httpMetadata: { contentType: file.type || "image/jpeg" }
   });
-  const base = (env.R2_PUBLIC_URL || "").replace(/\/+$/, "");
-  return Response.json({ url: `${base}/${key}` });
+  return Response.json({ url: `/fotos/${key}` });
 }

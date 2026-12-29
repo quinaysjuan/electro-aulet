@@ -52,4 +52,4 @@ dialog{border:0;border-radius:16px;padding:24px;width:min(620px,94vw);margin:aut
 .wa-flotante{position:fixed;right:18px;bottom:18px;z-index:25;box-shadow:0 10px 24px #0003}
 .login{max-width:380px;margin:60px auto}.login .form{grid-template-columns:1fr}
 @media(max-width:780px){.ubicacion{grid-template-columns:1fr}.controles{grid-template-columns:1fr}}
-@media(max-width:600px){.form{grid-template-columns:1fr}.fila{flex-wrap:wrap}.hero{padding:44px 0}}
+@media(max-width:600px){.form{grid-template-columns:1fr}.fila{flex-wrap:wrap}#lista .fila span{flex-basis:calc(100% - 76px)}.hero{padding:44px 0}}

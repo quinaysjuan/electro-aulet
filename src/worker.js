@@ -2,6 +2,7 @@ import { onRequestGet as getProductos, onRequestPost as postProductos, onRequest
 import { onRequestGet as getAjustes, onRequestPut as putAjustes } from "../functions/api/ajustes.js";
 import { onRequestPost as postAuth } from "../functions/api/auth.js";
 import { onRequestPost as postUpload } from "../functions/api/upload.js";
+import { onRequestGet as getFoto } from "../functions/api/fotos.js";
 
 export default {
   async fetch(request, env, ctx) {
@@ -27,6 +28,10 @@ export default {
 
     if (path === "/api/upload" && method === "POST") {
       return postUpload({ request, env, ctx });
+    }
+
+    if (path.startsWith("/fotos/") && method === "GET") {
+      return getFoto({ request, env, ctx });
     }
 
     if (env.ASSETS) {

@@ -71,6 +71,12 @@ async function cargar() {
 }
 function abrir(p) {
   actual = p; $("#fProd").reset(); $("#error").textContent = "";
+  // Conserva categorías antiguas que no están en el selector
+  f.categoria.querySelector("[data-antigua]")?.remove();
+  if (p.categoria && ![...f.categoria.options].some(o => o.value === p.categoria)) {
+    const o = new Option(`${p.categoria} (actual)`, p.categoria);
+    o.dataset.antigua = ""; f.categoria.add(o, 1);
+  }
   for (const k of ["nombre","categoria","precio","descripcion","orden"]) f[k].value = p[k] ?? "";
   f.disponible.checked = p.disponible; $("#dlg").showModal();
 }
